@@ -1,24 +1,42 @@
 # Dependencies
 node_modules/
- 
+
 # Environment variables — never commit secrets
 .env
- 
+.env.local
+.env.*.local
+
 # Database
 *.db
 *.db-journal
 prisma/*.db
- 
+
 # Prisma generated client
 node_modules/.prisma/
- 
+packages/backend/src/generated/
+
 # Build output
 dist/
- 
+packages/frontend/dist/
+packages/backend/dist/
+
+# Vite
+packages/frontend/.vite/
+
+# Test coverage
+coverage/
+
 # Logs
 *.log
 npm-debug.log*
- 
+
 # OS
 .DS_Store
 Thumbs.db
+
+# Editor
+.vscode/settings.json
+.idea/
+
+# Uploads (user-generated content)
+uploads/
