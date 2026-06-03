@@ -1,0 +1,52 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Holding {
+  id     Int   @id @default(autoincrement())
+  skinId Int   @unique
+  qty    Int
+  buy    Float
+}
+
+model Alert {
+  id        Int       @id @default(autoincrement())
+  skinId    Int
+  type      String    // drop | rise | pct | arb | float
+  target    Float
+  window    String?   // 1h | 24h | 7d — only for type=pct
+  channel   String    // JSON array: ["app","email","discord"]
+  venue     String    @default("csfloat")
+  active    Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  lastFired DateTime?
+}
+
+model Notification {
+  id        Int      @id @default(autoincrement())
+  alertId   Int?
+  skinId    Int
+  kind      String   // drop | rise | arb | pct | float
+  unread    Boolean  @default(true)
+  val       String
+  sub       String
+  text      String
+  createdAt DateTime @default(now())
+}
+
+model PriceCache {
+  id             Int      @id @default(autoincrement())
+  marketHashName String   @unique
+  steamPrice     Float?
+  csfloatPrice   Float?
+  volume         Int?
+  listings       Int?
+  updatedAt      DateTime @default(now())
+}
